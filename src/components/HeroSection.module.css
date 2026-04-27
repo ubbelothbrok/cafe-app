@@ -1,0 +1,112 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  /* Use a beautiful placeholder color/gradient until image is added */
+  background: linear-gradient(135deg, #1e1a18 0%, #3a312d 100%);
+  /* If an image is added, it will blend with the overlay */
+  background-image: url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=2000&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  overflow: hidden;
+  color: #fff;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(30, 26, 24, 0.6);
+  z-index: 1;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 80px; /* Accounts for navbar */
+}
+
+.textContent {
+  max-width: 600px;
+}
+
+.title {
+  font-size: clamp(3rem, 5vw, 5rem);
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  color: #fff; /* Always white on hero for contrast */
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 2.5rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btnIcon {
+  margin-left: 0.5rem;
+  transition: transform 0.3s ease;
+}
+
+.actions a:first-child:hover .btnIcon {
+  transform: translateX(4px);
+}
+
+.actions a:last-child {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.actions a:last-child:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Floating elements mimicking steam/atmosphere */
+.floatingElement1, .floatingElement2 {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  z-index: 1;
+}
+
+.floatingElement1 {
+  width: 300px;
+  height: 300px;
+  background: rgba(212, 163, 115, 0.15); /* Caramel accent */
+  bottom: -50px;
+  right: 10%;
+}
+
+.floatingElement2 {
+  width: 200px;
+  height: 200px;
+  background: rgba(233, 196, 106, 0.1); /* Gold accent */
+  top: 20%;
+  right: 25%;
+}
+
+@media (max-width: 768px) {
+  .heroContent {
+    align-items: center;
+    text-align: center;
+  }
+  
+  .actions {
+    justify-content: center;
+  }
+}
