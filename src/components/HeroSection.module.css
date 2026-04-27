@@ -3,10 +3,9 @@
   min-height: 100vh;
   display: flex;
   align-items: center;
-  /* Use a beautiful placeholder color/gradient until image is added */
-  background: linear-gradient(135deg, #1e1a18 0%, #3a312d 100%);
-  /* If an image is added, it will blend with the overlay */
-  background-image: url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=2000&auto=format&fit=crop');
+  /* Refined gradient and image combo */
+  background: radial-gradient(circle at center, #3a312d 0%, #12100e 100%);
+  background-image: url('https://images.unsplash.com/photo-1495474472205-51a7d1101905?q=80&w=2000&auto=format&fit=crop');
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
@@ -20,7 +19,7 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(30, 26, 24, 0.6);
+  background: linear-gradient(180deg, rgba(18, 16, 14, 0.4) 0%, rgba(18, 16, 14, 0.8) 100%);
   z-index: 1;
 }
 
@@ -76,28 +75,52 @@
   background: rgba(255, 255, 255, 0.1);
 }
 
-/* Floating elements mimicking steam/atmosphere */
-.floatingElement1, .floatingElement2 {
+/* Floating Orbs */
+.floatingOrb1, .floatingOrb2 {
   position: absolute;
   border-radius: 50%;
-  filter: blur(40px);
+  filter: blur(80px);
   z-index: 1;
+  pointer-events: none;
 }
 
-.floatingElement1 {
-  width: 300px;
-  height: 300px;
-  background: rgba(212, 163, 115, 0.15); /* Caramel accent */
-  bottom: -50px;
-  right: 10%;
+.floatingOrb1 {
+  width: 500px;
+  height: 500px;
+  background: rgba(212, 163, 115, 0.15); /* Caramel */
+  bottom: -100px;
+  right: -100px;
 }
 
-.floatingElement2 {
-  width: 200px;
-  height: 200px;
-  background: rgba(233, 196, 106, 0.1); /* Gold accent */
-  top: 20%;
-  right: 25%;
+.floatingOrb2 {
+  width: 400px;
+  height: 400px;
+  background: rgba(140, 107, 93, 0.1); /* Mocha */
+  top: -50px;
+  left: -50px;
+}
+
+/* Cinematic Steam */
+.steamContainer {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.steam {
+  position: absolute;
+  bottom: -100px;
+  width: 150px;
+  height: 250px;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+  filter: blur(40px);
+  border-radius: 50%;
 }
 
 @media (max-width: 768px) {

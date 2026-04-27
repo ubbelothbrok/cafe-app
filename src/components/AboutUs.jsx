@@ -8,13 +8,24 @@ const AboutUs = () => {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: { staggerChildren: 0.2 }
+      transition: { 
+        staggerChildren: 0.15,
+        delayChildren: 0.2
+      }
     }
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
+    hidden: { opacity: 0, y: 40 },
+    visible: { 
+      opacity: 1, 
+      y: 0, 
+      transition: { 
+        type: "spring",
+        stiffness: 80,
+        damping: 15
+      } 
+    }
   };
 
   return (
@@ -22,10 +33,15 @@ const AboutUs = () => {
       <div className={`container ${styles.aboutContainer}`}>
         <motion.div 
           className={styles.imageWrapper}
-          initial={{ opacity: 0, x: -50 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0, scale: 0.9, x: -60 }}
+          whileInView={{ opacity: 1, scale: 1, x: 0 }}
           viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8 }}
+          transition={{ 
+            type: "spring",
+            stiffness: 60,
+            damping: 20,
+            duration: 1 
+          }}
         >
           {/* Unsplash image of a barista pouring coffee or cozy interior */}
           <img 

@@ -26,9 +26,14 @@ const Navbar = ({ theme, toggleTheme }) => {
   return (
     <motion.header 
       className={`${styles.navbar} ${scrolled ? 'glass' : ''} ${scrolled ? styles.scrolled : ''}`}
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.6, ease: 'easeOut' }}
+      initial={{ y: -100, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ 
+        type: "spring",
+        stiffness: 70,
+        damping: 20,
+        delay: 0.1
+      }}
     >
       <div className={`container ${styles.navContainer}`}>
         <a href="#home" className={styles.logo}>
